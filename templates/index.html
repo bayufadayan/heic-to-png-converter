@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>HEIC to PNG Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            text-align: center;
+        }
+
+        input[type="file"] {
+            margin: 20px 0;
+        }
+
+        img {
+            margin-top: 20px;
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Convert HEIC to PNG</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".heic" multiple required />
+        <br />
+        <button type="submit">Convert</button>
+    </form>
+
+    {% if png_files %}
+    <h3>Hasil Konversi:</h3>
+    {% for file in png_files %}
+    <div style="margin-bottom: 20px">
+        <a href="{{ url_for('uploaded_file', filename = file) }}" download>Download {{ file }}</a><br />
+        <img src="{{ url_for('uploaded_file', filename = file) }}" alt="Converted Image" style="max-width: 300px" />
+    </div>
+    {% endfor %} {% endif %}
+</body>
+
+</html>

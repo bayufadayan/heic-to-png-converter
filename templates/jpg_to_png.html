@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JPG to PNG Converter</title>
+  </head>
+  <body>
+    <h2>Convert JPG to PNG</h2>
+    <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" multiple accept=".jpg, .jpeg" />
+      <button type="submit">Convert</button>
+    </form>
+
+    {% if converted_files %}
+    <h3>Hasil Convert:</h3>
+    <ul>
+      {% for file in converted_files %}
+      <li>
+        <a href="{{ url_for('uploaded_file', filename=file) }}" target="_blank"
+          >{{ file }}</a
+        >
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </body>
+</html>
